@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="三角洲军械库">
+  <title>三角洲军械库</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --card: #151b23;
+      --card-2: #1b232d;
+      --line: rgba(255, 255, 255, .08);
+      --orange: #ff7a00;
+      --cyan: #23c6c8;
+      --text: #e8edf2;
+      --muted: #8a97a8;
+      --shadow: 0 18px 42px rgba(0, 0, 0, .32);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html { background: var(--bg); }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      background:
+        radial-gradient(90% 46% at 88% -8%, rgba(255, 122, 0, .18), transparent 62%),
+        radial-gradient(70% 42% at -12% 18%, rgba(35, 198, 200, .12), transparent 60%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button { font: inherit; }
+
+    .app {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: calc(14px + env(safe-area-inset-top)) 18px calc(102px + env(safe-area-inset-bottom));
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 0 8px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: #081016;
+      font-size: 20px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ffb35c, var(--orange));
+      box-shadow: 0 8px 20px rgba(255, 122, 0, .26);
+    }
+
+    .brand-name { font-size: 17px; font-weight: 800; letter-spacing: .02em; }
+    .brand-sub { margin-top: 2px; color: var(--muted); font-size: 10px; letter-spacing: .16em; }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border: 1px solid rgba(35, 198, 200, .24);
+      border-radius: 999px;
+      color: #9fe8e9;
+      background: rgba(35, 198, 200, .08);
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 0 4px rgba(35, 198, 200, .1);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin-top: 12px;
+      padding: 24px 22px 22px;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background:
+        linear-gradient(145deg, rgba(255, 122, 0, .14), transparent 44%),
+        linear-gradient(180deg, #18212b, #121820);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "△";
+      position: absolute;
+      right: -10px;
+      bottom: -34px;
+      color: rgba(255, 255, 255, .035);
+      font-size: 160px;
+      font-weight: 900;
+      line-height: 1;
+      transform: rotate(12deg);
+      pointer-events: none;
+    }
+
+    .hero-top { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 10px;
+      border-radius: 999px;
+      color: #ffcf9c;
+      background: rgba(255, 122, 0, .12);
+      border: 1px solid rgba(255, 122, 0, .22);
+      font-size: 10px;
+      letter-spacing: .04em;
+    }
+
+    .pill.ghost {
+      color: var(--muted);
+      background: rgba(255, 255, 255, .035);
+      border-color: var(--line);
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    .hero h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 330px;
+      font-size: clamp(32px, 9vw, 42px);
+      line-height: 1.14;
+      letter-spacing: -.03em;
+    }
+
+    .hero h1 span { color: var(--orange); }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 330px;
+      margin-top: 14px;
+      color: #a9b5c2;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .primary {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      padding: 12px 17px;
+      border: 0;
+      border-radius: 14px;
+      color: #140d05;
+      background: linear-gradient(135deg, #ffae52, var(--orange));
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(255, 122, 0, .24);
+    }
+
+    .primary:active { transform: scale(.98); }
+
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 26px 2px 11px;
+    }
+
+    .section-title h2 { font-size: 15px; letter-spacing: .02em; }
+    .section-title span { color: var(--muted); font-size: 10px; }
+
+    .quick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+
+    .quick {
+      min-height: 126px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 15px;
+      text-align: left;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: linear-gradient(180deg, var(--card), #131922);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, .16);
+    }
+
+    .quick:active { transform: scale(.985); border-color: rgba(255, 122, 0, .28); }
+
+    .q-icon {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      border-radius: 11px;
+      color: #ffbd7b;
+      background: rgba(255, 122, 0, .12);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .quick:nth-child(2) .q-icon { color: #9fe8e9; background: rgba(35, 198, 200, .11); }
+    .quick:nth-child(3) .q-icon { color: #d5c3ff; background: rgba(149, 112, 255, .12); }
+    .quick:nth-child(4) .q-icon { color: #ffd28a; background: rgba(255, 196, 92, .11); }
+
+    .q-title { font-size: 15px; font-weight: 750; }
+    .q-meta { margin-top: 5px; color: var(--muted); font-size: 11px; }
+
+    .loadout-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: linear-gradient(160deg, #1a222c, #121820);
+      box-shadow: var(--shadow);
+    }
+
+    .loadout-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .eyebrow { color: var(--orange); font-size: 10px; letter-spacing: .12em; }
+    .loadout-card h3 { margin-top: 5px; font-size: 21px; letter-spacing: -.02em; }
+
+    .tag {
+      flex: 0 0 auto;
+      padding: 6px 9px;
+      border-radius: 8px;
+      color: #9fe8e9;
+      background: rgba(35, 198, 200, .09);
+      border: 1px solid rgba(35, 198, 200, .18);
+      font-size: 10px;
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+
+    .chips span {
+      padding: 6px 9px;
+      border-radius: 8px;
+      color: #c5ced8;
+      background: rgba(255, 255, 255, .045);
+      font-size: 10px;
+    }
+
+    .stats { display: grid; gap: 10px; margin-top: 18px; }
+
+    .stat { display: grid; grid-template-columns: 34px 1fr 30px; align-items: center; gap: 9px; }
+    .stat-label, .stat-value { color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+    .stat-value { text-align: right; color: #c7d1db; }
+
+    .bar { height: 6px; overflow: hidden; border-radius: 999px; background: #27313d; }
+    .fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff9b3d, var(--orange)); }
+    .fill.cyan { background: linear-gradient(90deg, #53dfe1, var(--cyan)); }
+    .fill.violet { background: linear-gradient(90deg, #ad8cff, #8a63ff); }
+
+    .note { margin-top: 12px; color: #6f7d8d; font-size: 10px; }
+
+    .page-head { margin: 26px 2px 16px; }
+    .page-head .eyebrow { margin-bottom: 7px; }
+    .page-head h1 { font-size: 30px; letter-spacing: -.03em; }
+    .page-head p:last-child { margin-top: 9px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+
+    .empty-card {
+      padding: 24px 20px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(160deg, #18202a, #121820);
+      box-shadow: var(--shadow);
+    }
+
+    .empty-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      border-radius: 16px;
+      color: #ffbd7b;
+      background: rgba(255, 122, 0, .12);
+      border: 1px solid rgba(255, 122, 0, .18);
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .empty-card h2 { font-size: 20px; letter-spacing: -.02em; }
+    .empty-card > p { margin-top: 9px; color: var(--muted); font-size: 12px; line-height: 1.75; }
+
+    .module-list { display: grid; gap: 0; margin-top: 20px; border-top: 1px solid var(--line); }
+
+    .module-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      color: #c8d2dd;
+      font-size: 12px;
+    }
+
+    .module-row::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 0 4px rgba(255, 122, 0, .08);
+    }
+
+    .stage {
+      display: inline-flex;
+      margin-top: 18px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: #9fe8e9;
+      background: rgba(35, 198, 200, .08);
+      border: 1px solid rgba(35, 198, 200, .18);
+      font-size: 10px;
+    }
+
+    .tabbar {
+      position: fixed;
+      z-index: 20;
+      left: 50%;
+      bottom: 0;
+      width: min(100%, 560px);
+      transform: translateX(-50%);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(255, 255, 255, .07);
+      background: rgba(12, 16, 22, .9);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+
+    .tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 2px;
+      border: 0;
+      color: #748293;
+      background: transparent;
+      font-size: 9px;
+      letter-spacing: .02em;
+    }
+
+    .tab-icon {
+      width: 30px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, .025);
+    }
+
+    .tab.active { color: #ffc58d; }
+    .tab.active .tab-icon { color: #171006; background: linear-gradient(135deg, #ffb15c, var(--orange)); }
+
+    .panel { display: none; }
+    .panel.active { display: block; animation: rise .2s ease both; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 370px) {
+      .app { padding-left: 14px; padding-right: 14px; }
+      .hero { padding: 21px 18px 19px; }
+      .quick { min-height: 118px; padding: 13px; }
+      .page-head h1 { font-size: 27px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">△</div>
+        <div>
+          <div class="brand-name">三角洲军械库</div>
+          <div class="brand-sub">三角洲行动 · 随身资料库</div>
+        </div>
+      </div>
+      <div class="status"><span class="status-dot"></span>本地离线</div>
+    </header>
+
+    <main>
+      <section class="panel active" id="home">
+        <div class="hero">
+          <div class="hero-top">
+            <span class="pill">iOS 资料库</span>
+            <span class="pill ghost">资料版本 v0.1</span>
+          </div>
+          <h1>作战资料，<br><span>一屏就位。</span></h1>
+          <p class="hero-copy">武器数据、配装思路、灵敏度方案与地图路线，全部收进你的 iPhone。</p>
+          <button class="primary" type="button" data-go="weapons">进入武器库 <span>→</span></button>
+        </div>
+
+        <div class="section-title"><h2>快捷入口</h2><span>四类资料</span></div>
+        <div class="quick-grid">
+          <button class="quick" type="button" data-go="weapons">
+            <span class="q-icon">武</span>
+            <span class="q-title">武器库</span>
+            <span class="q-meta">首批 10 把常用武器</span>
+          </button>
+          <button class="quick" type="button" data-go="loadouts">
+            <span class="q-icon">配</span>
+            <span class="q-title">配装推荐</span>
+            <span class="q-meta">稳健 · 均衡 · 激进</span>
+          </button>
+          <button class="quick" type="button" data-go="sensitivity">
+            <span class="q-icon">灵</span>
+            <span class="q-title">灵敏度</span>
+            <span class="q-meta">多套方案随身带</span>
+          </button>
+          <button class="quick" type="button" data-go="maps">
+            <span class="q-icon">图</span>
+            <span class="q-title">地图攻略</span>
+            <span class="q-meta">路线 · 点位 · 撤离</span>
+          </button>
+        </div>
+
+        <div class="section-title"><h2>今日推荐</h2><span>示例配装</span></div>
+        <article class="loadout-card">
+          <div class="loadout-head">
+            <div>
+              <p class="eyebrow">突击步枪 · 中距离</p>
+              <h3>M4A1 均衡突击</h3>
+            </div>
+            <span class="tag">新手友好</span>
+          </div>
+          <div class="chips"><span>稳定控枪</span><span>中距离</span><span>均衡</span></div>
+          <div class="stats">
+            <div class="stat"><span class="stat-label">伤害</span><div class="bar"><div class="fill" style="width:62%"></div></div><span class="stat-value">62</span></div>
+            <div class="stat"><span class="stat-label">操控</span><div class="bar"><div class="fill cyan" style="width:71%"></div></div><span class="stat-value">71</span></div>
+            <div class="stat"><span class="stat-label">稳定</span><div class="bar"><div class="fill violet" style="width:68%"></div></div><span class="stat-value">68</span></div>
+          </div>
+          <p class="note">当前为界面示例数据，正式数值将在武器模块接入后替换。</p>
+        </article>
+        <div class="stage">当前阶段：界面骨架已上线</div>
+      </section>
+
+      <section class="panel" id="weapons">
+        <div class="page-head">
+          <p class="eyebrow">武器库</p>
+          <h1>找到顺手的枪</h1>
+          <p>按类型、口径与打法筛选，查看完整属性、配件槽与推荐场景。</p>
+        </div>
+        <div class="empty-card">
+          <div class="empty-icon">武</div>
+          <h2>武器列表正在装入</h2>
+          <p>下一步会把 M4A1、AKM、K416 等首批武器资料填进这里，并加入搜索、筛选与对比。</p>
+          <div class="module-list">
+            <div class="module-row">分类筛选与名称搜索</div>
+            <div class="module-row">伤害、射速、射程与操控详情</div>
+            <div class="module-row">两把武器并排对比</div>
+            <div class="module-row">收藏与最近查看</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="loadouts">
+        <div class="page-head">
+          <p class="eyebrow">配装推荐</p>
+          <h1>把配件配到点子上</h1>
+          <p>选武器、定打法、挑熟练度，生成稳健、均衡、激进三套思路。</p>
+        </div>
+        <div class="empty-card">
+          <div class="empty-icon">配</div>
+          <h2>配装引擎准备中</h2>
+          <p>规则引擎会按后坐力、操控、射程与稳定性打分，并解释每件配件的取舍。</p>
+          <div class="module-list">
+            <div class="module-row">近战突击与控点架枪</div>
+            <div class="module-row">三档方案与属性增减</div>
+            <div class="module-row">推荐理由与适用场景</div>
+            <div class="module-row">收藏与个人配装</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="sensitivity">
+        <div class="page-head">
+          <p class="eyebrow">灵敏度管理</p>
+          <h1>手感，自己说了算</h1>
+          <p>保存多套灵敏度方案，按设备与武器类型整理，随时导入导出。</p>
+        </div>
+        <div class="empty-card">
+          <div class="empty-icon">灵</div>
+          <h2>你的方案库</h2>
+          <p>这里会保存转向、开镜与陀螺仪数值，支持模板、备注、复制与备份。</p>
+          <div class="module-list">
+            <div class="module-row">新手稳健与均衡模板</div>
+            <div class="module-row">按武器类型筛选</div>
+            <div class="module-row">JSON 与分享码导入导出</div>
+            <div class="module-row">本机离线保存</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="maps">
+        <div class="page-head">
+          <p class="eyebrow">地图攻略</p>
+          <h1>把路线走成肌肉记忆</h1>
+          <p>出生点、撤离点、物资点、架枪点与三条推荐路线，一图一页看明白。</p>
+        </div>
+        <div class="empty-card">
+          <div class="empty-icon">图</div>
+          <h2>地图资料准备中</h2>
+          <p>首批会收录零号大坝、长弓溪谷、航天基地与巴克什，每张地图配三条路线。</p>
+          <div class="module-list">
+            <div class="module-row">出生点与撤离点标注</div>
+            <div class="module-row">高价值物资点</div>
+            <div class="module-row">常用架枪点</div>
+            <div class="module-row">图文路线步骤</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="tabbar" aria-label="主导航">
+    <button class="tab active" type="button" data-tab="home"><span class="tab-icon">首</span><span>首页</span></button>
+    <button class="tab" type="button" data-tab="weapons"><span class="tab-icon">武</span><span>武器</span></button>
+    <button class="tab" type="button" data-tab="loadouts"><span class="tab-icon">配</span><span>配装</span></button>
+    <button class="tab" type="button" data-tab="sensitivity"><span class="tab-icon">灵</span><span>灵敏度</span></button>
+    <button class="tab" type="button" data-tab="maps"><span class="tab-icon">图</span><span>地图</span></button>
+  </nav>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll(".tab"));
+    const panels = Array.from(document.querySelectorAll(".panel"));
+
+    function showTab(name) {
+      tabs.forEach((tab) => tab.classList.toggle("active", tab.dataset.tab === name));
+      panels.forEach((panel) => panel.classList.toggle("active", panel.id === name));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => showTab(tab.dataset.tab));
+    });
+
+    document.querySelectorAll("[data-go]").forEach((button) => {
+      button.addEventListener("click", () => showTab(button.dataset.go));
+    });
+  </script>
+</body>
+</html>
